@@ -651,6 +651,13 @@
 		"close": "Lukk",
 		"thinking": "Leter…",
 		"outOfStock": "Utsolgt",
-		"error": "Beklager, det fungerte ikke. Prøv igjen."
+		"error": "Beklager, det fungerte ikke. Prøv igjen.",
+		"faqTitle": "Vanlige spørsmål",
+		"faqAll": "Se alle spørsmål",
+		"faqDelivery": "Hvor lang tid tar leveringen?",
+		"faqShipping": "Hva koster frakten?",
+		"faqReturns": "Hva er returreglene deres?",
+		"faqPayment": "Hvordan kan jeg betale?",
+		"faqOrder": "Hvordan finner jeg bestillingen min?"
 	}
 }

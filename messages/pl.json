@@ -651,6 +651,13 @@
 		"close": "Zamknij",
 		"thinking": "Szukam…",
 		"outOfStock": "Brak w magazynie",
-		"error": "Przepraszamy, coś poszło nie tak. Spróbuj ponownie."
+		"error": "Przepraszamy, coś poszło nie tak. Spróbuj ponownie.",
+		"faqTitle": "Częste pytania",
+		"faqAll": "Zobacz wszystkie",
+		"faqDelivery": "Ile trwa dostawa?",
+		"faqShipping": "Ile kosztuje wysyłka?",
+		"faqReturns": "Jakie są zasady zwrotów?",
+		"faqPayment": "Jak mogę zapłacić?",
+		"faqOrder": "Jak znaleźć moje zamówienie?"
 	}
 }

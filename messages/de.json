@@ -651,6 +651,13 @@
 		"close": "Schließen",
 		"thinking": "Ich suche…",
 		"outOfStock": "Ausverkauft",
-		"error": "Das hat leider nicht geklappt. Bitte versuche es erneut."
+		"error": "Das hat leider nicht geklappt. Bitte versuche es erneut.",
+		"faqTitle": "Häufige Fragen",
+		"faqAll": "Alle FAQs ansehen",
+		"faqDelivery": "Wie lange dauert die Lieferung?",
+		"faqShipping": "Was kostet der Versand?",
+		"faqReturns": "Wie funktioniert die Rückgabe?",
+		"faqPayment": "Wie kann ich bezahlen?",
+		"faqOrder": "Wie finde ich meine Bestellung?"
 	}
 }

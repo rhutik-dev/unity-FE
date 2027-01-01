@@ -6,6 +6,7 @@ import { MessageCircle, Send, X } from "lucide-react";
 import { Button } from "@/ui/components/ui/button";
 import { LinkWithChannel } from "@/ui/atoms/link-with-channel";
 import { SaleorImage } from "@/ui/atoms/saleor-image";
+import { cn } from "@/lib/utils";
 
 type ProductCard = {
 	slug: string;
@@ -15,10 +16,13 @@ type ProductCard = {
 	currency: string;
 	inStock: boolean;
 	image: string;
+	imageLarge: string;
 };
 type Message = { role: "user" | "assistant"; content: string; products?: ProductCard[] };
 
 const SUGGESTIONS = ["suggestionAudio", "suggestionGift", "suggestionSale"] as const;
+/** The English text matches the API's FAQ list word for word, so those answers are instant. */
+const FAQS = ["faqDelivery", "faqShipping", "faqReturns", "faqPayment", "faqOrder"] as const;
 
 /** Chat button and panel. The answers come from the API's `/assistant`, which only knows our catalogue. */
 export function ShoppingAssistant() {
@@ -111,19 +115,21 @@ export function ShoppingAssistant() {
 			<div ref={listRef} aria-live="polite" className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 text-sm">
 				<p className="w-fit max-w-[85%] rounded-xl bg-muted px-3 py-2">{t("greeting")}</p>
 				{messages.length === 0 && !waiting && (
-					<div className="flex flex-wrap gap-2">
-						{SUGGESTIONS.map((key) => (
-							<Button
-								key={key}
-								variant="outline-solid"
-								size="sm"
-								className="h-auto min-h-9 whitespace-normal py-1.5 text-left"
-								onClick={() => void ask(t(key))}
+					<>
+						<Questions questions={SUGGESTIONS.map((key) => t(key))} onAsk={ask} />
+						<div className="flex items-baseline justify-between pt-2">
+							<h3 className="font-medium">{t("faqTitle")}</h3>
+							<LinkWithChannel
+								href="/pages/faq"
+								prefetch={false}
+								onClick={() => window.matchMedia("(max-width: 639px)").matches && setOpen(false)}
+								className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
 							>
-								{t(key)}
-							</Button>
-						))}
-					</div>
+								{t("faqAll")}
+							</LinkWithChannel>
+						</div>
+						<Questions questions={FAQS.map((key) => t(key))} onAsk={ask} />
+					</>
 				)}
 				{messages.map((message, index) =>
 					message.role === "user" ? (
@@ -138,37 +144,49 @@ export function ShoppingAssistant() {
 							<p className="w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-xl bg-muted px-3 py-2">
 								{message.content}
 							</p>
-							{message.products?.map((product) => (
-								<LinkWithChannel
-									key={product.slug}
-									href={`/products/${product.slug}`}
-									prefetch={false}
-									onClick={() => window.matchMedia("(max-width: 639px)").matches && setOpen(false)}
-									className="flex items-center gap-3 rounded-xl border border-border p-2 transition-colors hover:bg-muted"
-								>
-									<span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg">
-										<SaleorImage
-											src={product.image}
-											srcSet={`${product.image} 256w`}
-											alt=""
-											sizes="64px"
-											className="object-cover"
-										/>
-									</span>
-									<span className="min-w-0 flex-1">
-										<span className="block font-medium">{product.name}</span>
-										<span className="text-muted-foreground">
-											{format.number(product.price, { style: "currency", currency: product.currency })}
-											{product.was !== null && (
-												<s className="ml-2">
-													{format.number(product.was, { style: "currency", currency: product.currency })}
-												</s>
-											)}
-										</span>
-										{!product.inStock && <span className="block text-xs text-destructive">{t("outOfStock")}</span>}
-									</span>
-								</LinkWithChannel>
-							))}
+							{!!message.products?.length && (
+								<div className={cn("grid gap-2", message.products.length > 1 && "grid-cols-2")}>
+									{message.products.map((product) => (
+										<LinkWithChannel
+											key={product.slug}
+											href={`/products/${product.slug}`}
+											prefetch={false}
+											onClick={() => window.matchMedia("(max-width: 639px)").matches && setOpen(false)}
+											className="overflow-hidden rounded-xl border border-border transition-colors hover:bg-muted"
+										>
+											<span
+												className={cn(
+													"relative block bg-muted",
+													message.products?.length === 1 ? "aspect-4/3" : "aspect-square",
+												)}
+											>
+												<SaleorImage
+													src={product.imageLarge}
+													srcSet={`${product.image} 256w, ${product.imageLarge} 512w`}
+													alt=""
+													sizes={message.products?.length === 1 ? "366px" : "180px"}
+													loading="eager"
+													className="object-cover"
+												/>
+											</span>
+											<span className="block p-3">
+												<span className="block font-medium">{product.name}</span>
+												<span className="text-muted-foreground">
+													{format.number(product.price, { style: "currency", currency: product.currency })}
+													{product.was !== null && (
+														<s className="ml-2">
+															{format.number(product.was, { style: "currency", currency: product.currency })}
+														</s>
+													)}
+												</span>
+												{!product.inStock && (
+													<span className="block text-xs text-destructive">{t("outOfStock")}</span>
+												)}
+											</span>
+										</LinkWithChannel>
+									))}
+								</div>
+							)}
 						</div>
 					),
 				)}
@@ -195,5 +213,23 @@ export function ShoppingAssistant() {
 				</Button>
 			</form>
 		</section>
+	);
+}
+
+function Questions({ questions, onAsk }: { questions: string[]; onAsk: (question: string) => Promise<void> }) {
+	return (
+		<div className="flex flex-wrap gap-2">
+			{questions.map((question) => (
+				<Button
+					key={question}
+					variant="outline-solid"
+					size="sm"
+					className="h-auto min-h-9 whitespace-normal py-1.5 text-left"
+					onClick={() => void onAsk(question)}
+				>
+					{question}
+				</Button>
+			))}
+		</div>
 	);
 }

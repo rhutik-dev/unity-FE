@@ -651,6 +651,13 @@
 		"close": "Sulje",
 		"thinking": "Etsitään…",
 		"outOfStock": "Loppu varastosta",
-		"error": "Valitettavasti se ei onnistunut. Yritä uudelleen."
+		"error": "Valitettavasti se ei onnistunut. Yritä uudelleen.",
+		"faqTitle": "Usein kysyttyä",
+		"faqAll": "Näytä kaikki",
+		"faqDelivery": "Kuinka kauan toimitus kestää?",
+		"faqShipping": "Paljonko toimitus maksaa?",
+		"faqReturns": "Mikä on palautuskäytäntönne?",
+		"faqPayment": "Miten voin maksaa?",
+		"faqOrder": "Miten löydän tilaukseni?"
 	}
 }

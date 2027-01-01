@@ -639,6 +639,13 @@
 		"close": "닫기",
 		"thinking": "찾는 중…",
 		"outOfStock": "품절",
-		"error": "죄송합니다. 문제가 발생했습니다. 다시 시도해 주세요."
+		"error": "죄송합니다. 문제가 발생했습니다. 다시 시도해 주세요.",
+		"faqTitle": "자주 묻는 질문",
+		"faqAll": "전체 보기",
+		"faqDelivery": "배송은 얼마나 걸리나요?",
+		"faqShipping": "배송비는 얼마인가요?",
+		"faqReturns": "반품 정책은 어떻게 되나요?",
+		"faqPayment": "결제는 어떻게 하나요?",
+		"faqOrder": "주문은 어떻게 확인하나요?"
 	}
 }

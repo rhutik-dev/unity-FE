@@ -650,6 +650,13 @@
 		"close": "Close",
 		"thinking": "Looking…",
 		"outOfStock": "Out of stock",
-		"error": "Sorry, that didn't work. Please try again."
+		"error": "Sorry, that didn't work. Please try again.",
+		"faqTitle": "Common questions",
+		"faqAll": "See all FAQs",
+		"faqDelivery": "How long does delivery take?",
+		"faqShipping": "How much does shipping cost?",
+		"faqReturns": "What is your return policy?",
+		"faqPayment": "How can I pay?",
+		"faqOrder": "How do I find my order?"
 	}
 }

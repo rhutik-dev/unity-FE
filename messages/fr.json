@@ -651,6 +651,13 @@
 		"close": "Fermer",
 		"thinking": "Je cherche…",
 		"outOfStock": "En rupture de stock",
-		"error": "Désolé, cela n'a pas fonctionné. Veuillez réessayer."
+		"error": "Désolé, cela n'a pas fonctionné. Veuillez réessayer.",
+		"faqTitle": "Questions fréquentes",
+		"faqAll": "Voir toute la FAQ",
+		"faqDelivery": "Quel est le délai de livraison ?",
+		"faqShipping": "Combien coûte la livraison ?",
+		"faqReturns": "Quelle est votre politique de retour ?",
+		"faqPayment": "Comment puis-je payer ?",
+		"faqOrder": "Comment retrouver ma commande ?"
 	}
 }
