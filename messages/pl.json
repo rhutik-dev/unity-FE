@@ -637,5 +637,20 @@
 			"paymentWebhookFailed": "Webhook aplikacji płatności nie powiódł się. W panelu Unity → Aplikacje → Dummy Payment App sprawdź dostarczanie webhooków.",
 			"paymentInitFailed": "Nie udało się zainicjować płatności. Sprawdź, czy aplikacja płatności działa w Unity."
 		}
+	},
+	"assistant": {
+		"open": "Zapytaj Unity",
+		"title": "Asystent zakupów",
+		"note": "Odpowiedzi AI na podstawie naszej oferty",
+		"greeting": "Cześć! Powiedz, czego szukasz, a pokażę najlepsze, co mamy.",
+		"suggestionAudio": "Co macie najlepszego w kategorii audio?",
+		"suggestionGift": "Szukam prezentu do 50 dolarów",
+		"suggestionSale": "Co jest w promocji?",
+		"placeholder": "Zapytaj o nasze produkty",
+		"send": "Wyślij",
+		"close": "Zamknij",
+		"thinking": "Szukam…",
+		"outOfStock": "Brak w magazynie",
+		"error": "Przepraszamy, coś poszło nie tak. Spróbuj ponownie."
 	}
 }

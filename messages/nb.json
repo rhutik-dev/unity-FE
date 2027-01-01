@@ -637,5 +637,20 @@
 			"paymentWebhookFailed": "Webhook for betalingsappen mislyktes. I Unity Dashboard → Apps → Dummy Payment App, sjekk at webhook-leveranser lykkes.",
 			"paymentInitFailed": "Betalingen kunne ikke initialiseres. Sjekk at betalingsappen kjører i Unity."
 		}
+	},
+	"assistant": {
+		"open": "Spør Unity",
+		"title": "Handleassistent",
+		"note": "KI-svar basert på utvalget vårt",
+		"greeting": "Hei! Fortell meg hva du leter etter, så viser jeg deg det beste vi har.",
+		"suggestionAudio": "Hva er det beste dere har innen lyd?",
+		"suggestionGift": "Jeg trenger en gave under 50 dollar",
+		"suggestionSale": "Hva er på salg?",
+		"placeholder": "Spør om produktene våre",
+		"send": "Send",
+		"close": "Lukk",
+		"thinking": "Leter…",
+		"outOfStock": "Utsolgt",
+		"error": "Beklager, det fungerte ikke. Prøv igjen."
 	}
 }

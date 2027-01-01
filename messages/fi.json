@@ -637,5 +637,20 @@
 			"paymentWebhookFailed": "Maksusovelluksen webhook epäonnistui. Tarkista Unity-hallintapaneelissa → Sovellukset → Dummy Payment App, että webhook-toimitukset onnistuvat.",
 			"paymentInitFailed": "Maksua ei voitu alustaa. Tarkista, että maksusovellus on käynnissä Unityissa."
 		}
+	},
+	"assistant": {
+		"open": "Kysy Unitylta",
+		"title": "Ostosapuri",
+		"note": "Tekoälyn vastauksia valikoimastamme",
+		"greeting": "Hei! Kerro, mitä etsit, niin näytän parhaat vaihtoehtomme.",
+		"suggestionAudio": "Mikä on paras äänituotteenne?",
+		"suggestionGift": "Tarvitsen lahjan alle 50 dollarilla",
+		"suggestionSale": "Mitä on alennuksessa?",
+		"placeholder": "Kysy tuotteistamme",
+		"send": "Lähetä",
+		"close": "Sulje",
+		"thinking": "Etsitään…",
+		"outOfStock": "Loppu varastosta",
+		"error": "Valitettavasti se ei onnistunut. Yritä uudelleen."
 	}
 }

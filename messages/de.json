@@ -637,5 +637,20 @@
 			"paymentWebhookFailed": "Webhook der Zahlungs-App fehlgeschlagen. Prüfen Sie im Unity Dashboard → Apps → Dummy Payment App, ob Webhook-Zustellungen erfolgreich sind.",
 			"paymentInitFailed": "Zahlung konnte nicht initialisiert werden. Prüfen Sie, ob die Zahlungs-App in Unity läuft."
 		}
+	},
+	"assistant": {
+		"open": "Unity fragen",
+		"title": "Einkaufsassistent",
+		"note": "KI-Antworten zu unserem Sortiment",
+		"greeting": "Hallo! Sag mir, was du suchst, und ich zeige dir das Beste aus unserem Sortiment.",
+		"suggestionAudio": "Was ist euer bestes Audio-Produkt?",
+		"suggestionGift": "Ich suche ein Geschenk unter 50 $",
+		"suggestionSale": "Was ist im Angebot?",
+		"placeholder": "Frag nach unseren Produkten",
+		"send": "Senden",
+		"close": "Schließen",
+		"thinking": "Ich suche…",
+		"outOfStock": "Ausverkauft",
+		"error": "Das hat leider nicht geklappt. Bitte versuche es erneut."
 	}
 }

@@ -1,5 +1,6 @@
 import { type ReactNode, Suspense } from "react";
 import { type Metadata } from "next";
+import { ShoppingAssistant } from "@/ui/components/assistant/shopping-assistant";
 import { StorefrontProviders } from "@/ui/components/storefront-providers";
 import { brandConfig } from "@/config/brand";
 import { AnnouncementBarSkeleton } from "@/ui/sections/announcement-bar/announcement-bar";
@@ -38,6 +39,7 @@ export default function RootLayout({ children, params }: LayoutProps) {
 				<Suspense fallback={null}>
 					<CartDrawerSlot params={params} />
 				</Suspense>
+				<ShoppingAssistant />
 			</StorefrontProviders>
 		</>
 	);

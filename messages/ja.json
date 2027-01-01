@@ -634,5 +634,20 @@
 			"paymentWebhookFailed": "決済アプリのWebhookが失敗しました。Unityダッシュボード → Apps → Dummy Payment App でWebhook配信が成功しているか確認してください。",
 			"paymentInitFailed": "支払いを初期化できませんでした。Unityで決済アプリが稼働しているか確認してください。"
 		}
+	},
+	"assistant": {
+		"open": "Unityに質問",
+		"title": "お買い物アシスタント",
+		"note": "取扱商品に基づくAIの回答です",
+		"greeting": "こんにちは!お探しのものを教えてください。おすすめの商品をご紹介します。",
+		"suggestionAudio": "オーディオで一番おすすめは?",
+		"suggestionGift": "50ドル以下のギフトを探しています",
+		"suggestionSale": "セール中の商品は?",
+		"placeholder": "商品について質問する",
+		"send": "送信",
+		"close": "閉じる",
+		"thinking": "探しています…",
+		"outOfStock": "在庫切れ",
+		"error": "うまくいきませんでした。もう一度お試しください。"
 	}
 }
