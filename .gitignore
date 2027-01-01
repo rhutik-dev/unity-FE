@@ -81,3 +81,4 @@ docs/marketing/
 
 # Local notes — never commit
 docs/plans/
+.env*
