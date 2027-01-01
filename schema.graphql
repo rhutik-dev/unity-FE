@@ -1,0 +1,2378 @@
+# GraphQL contract between the Unity storefront and server/ (Express).
+# Limited to the operations the storefront uses.
+
+type AccountAddressCreate {
+  address: Address
+  errors: [AccountError!]!
+  user: User
+}
+
+type AccountAddressDelete {
+  address: Address
+  errors: [AccountError!]!
+  user: User
+}
+
+type AccountAddressUpdate {
+  address: Address
+  errors: [AccountError!]!
+  user: User
+}
+
+type AccountError {
+  code: AccountErrorCode!
+  field: String
+  message: String
+}
+
+enum AccountErrorCode {
+  ACTIVATE_OWN_ACCOUNT
+  ACTIVATE_SUPERUSER_ACCOUNT
+  DUPLICATED_INPUT_ITEM
+  DEACTIVATE_OWN_ACCOUNT
+  DEACTIVATE_SUPERUSER_ACCOUNT
+  DELETE_NON_STAFF_USER
+  DELETE_OWN_ACCOUNT
+  DELETE_STAFF_ACCOUNT
+  DELETE_SUPERUSER_ACCOUNT
+  GRAPHQL_ERROR
+  INACTIVE
+  INVALID
+  INVALID_PASSWORD
+  LEFT_NOT_MANAGEABLE_PERMISSION
+  INVALID_CREDENTIALS
+  NOT_FOUND
+  OUT_OF_SCOPE_USER
+  OUT_OF_SCOPE_GROUP
+  OUT_OF_SCOPE_PERMISSION
+  PASSWORD_ENTIRELY_NUMERIC
+  PASSWORD_TOO_COMMON
+  PASSWORD_TOO_SHORT
+  PASSWORD_TOO_SIMILAR
+  PASSWORD_RESET_ALREADY_REQUESTED
+  REQUIRED
+  UNIQUE
+  JWT_SIGNATURE_EXPIRED
+  JWT_INVALID_TOKEN
+  JWT_DECODE_ERROR
+  JWT_MISSING_TOKEN
+  JWT_INVALID_CSRF_TOKEN
+  CHANNEL_INACTIVE
+  MISSING_CHANNEL_SLUG
+  ACCOUNT_NOT_CONFIRMED
+  LOGIN_ATTEMPT_DELAYED
+  DISABLED_AUTHENTICATION_METHOD
+  UNKNOWN_IP_ADDRESS
+  FILE_SIZE_LIMIT_EXCEEDED
+}
+
+input AccountInput {
+  firstName: String
+  lastName: String
+  languageCode: LanguageCodeEnum
+  defaultBillingAddress: AddressInput
+  defaultShippingAddress: AddressInput
+  metadata: [MetadataInput!]
+}
+
+type AccountRegister {
+  errors: [AccountError!]!
+  requiresConfirmation: Boolean
+  user: User
+}
+
+input AccountRegisterInput {
+  firstName: String
+  lastName: String
+  languageCode: LanguageCodeEnum
+  email: String!
+  password: String!
+  redirectUrl: String
+  metadata: [MetadataInput!]
+  channel: String
+}
+
+type AccountRequestDeletion {
+  errors: [AccountError!]!
+}
+
+type AccountSetDefaultAddress {
+  errors: [AccountError!]!
+  user: User
+}
+
+type AccountUpdate {
+  errors: [AccountError!]!
+  user: User
+}
+
+type Address {
+  city: String!
+  cityArea: String!
+  companyName: String!
+  country: CountryDisplay!
+  countryArea: String!
+  firstName: String!
+  id: ID!
+  lastName: String!
+  phone: String
+  postalCode: String!
+  streetAddress1: String!
+  streetAddress2: String!
+}
+
+input AddressInput {
+  firstName: String
+  lastName: String
+  companyName: String
+  streetAddress1: String
+  streetAddress2: String
+  city: String
+  cityArea: String
+  postalCode: String
+  country: CountryCode
+  countryArea: String
+  phone: String
+  metadata: [MetadataInput!]
+  skipValidation: Boolean = false
+}
+
+enum AddressTypeEnum {
+  BILLING
+  SHIPPING
+}
+
+type AddressValidationData {
+  addressFormat: String!
+  allowedFields: [String!]!
+  cityType: String!
+  countryAreaChoices: [ChoiceValue!]!
+  countryAreaType: String!
+  postalCodeType: String!
+  requiredFields: [String!]!
+}
+
+interface AssignedAttribute {
+  attribute: Attribute!
+}
+
+type AssignedBooleanAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: Boolean
+}
+
+type AssignedChoiceAttributeValue {
+  name: String
+  slug: String
+  translation(languageCode: LanguageCodeEnum!): String
+}
+
+type AssignedFileAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: File
+}
+
+type AssignedMultiChoiceAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: [AssignedChoiceAttributeValue!]!
+}
+
+type AssignedNumericAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: Float
+}
+
+type AssignedPlainTextAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  translation(languageCode: LanguageCodeEnum!): String
+  value: String
+}
+
+type AssignedSingleChoiceAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: AssignedChoiceAttributeValue
+}
+
+type AssignedSingleCollectionReferenceAttribute implements AssignedAttribute {
+  attribute: Attribute!
+  value: Collection
+}
+
+type Attribute {
+  inputType: AttributeInputTypeEnum
+  name: String!
+  slug: String!
+  translation(languageCode: LanguageCodeEnum!): AttributeTranslation
+}
+
+input AttributeInput {
+  slug: String
+  values: [String!]
+  boolean: Boolean
+}
+
+enum AttributeInputTypeEnum {
+  DROPDOWN
+  MULTISELECT
+  FILE
+  REFERENCE
+  SINGLE_REFERENCE
+  NUMERIC
+  RICH_TEXT
+  PLAIN_TEXT
+  SWATCH
+  BOOLEAN
+  DATE
+  DATE_TIME
+}
+
+type AttributeTranslation {
+  name: String!
+}
+
+type AttributeValue {
+  boolean: Boolean
+  dateTime: DateTime
+  file: File
+  name: String
+  slug: String
+  translation(languageCode: LanguageCodeEnum!): AttributeValueTranslation
+  value: String
+}
+
+type AttributeValueTranslation {
+  name: String!
+}
+
+type Category {
+  backgroundImage(size: Int, sizeRounding: ThumbnailSizeRoundingEnum, format: ThumbnailFormatEnum): Image
+  description: JSONString
+  id: ID!
+  name: String!
+  products(filter: ProductFilterInput, where: ProductWhereInput, sortBy: ProductOrder, channel: String, before: String, after: String, first: Int, last: Int): ProductCountableConnection
+  seoDescription: String
+  seoTitle: String
+  slug: String!
+  translation(languageCode: LanguageCodeEnum!): CategoryTranslation
+}
+
+type CategoryCountableConnection {
+  edges: [CategoryCountableEdge!]!
+}
+
+type CategoryCountableEdge {
+  node: Category!
+}
+
+input CategoryFilterInput {
+  search: String
+  ids: [ID!]
+  slugs: [String!]
+}
+
+type CategoryTranslation {
+  description: JSONString
+  name: String
+  seoDescription: String
+  seoTitle: String
+  slug: String
+}
+
+type Channel {
+  countries: [CountryDisplay!]
+  currencyCode: String!
+  defaultCountry: CountryDisplay!
+  id: ID!
+  isActive: Boolean!
+  name: String!
+  slug: String!
+}
+
+interface ObjectWithMetadata {
+  metadata: [MetadataItem!]!
+}
+
+type Checkout implements ObjectWithMetadata {
+  authorizeStatus: CheckoutAuthorizeStatusEnum!
+  availablePaymentGateways: [PaymentGateway!]!
+  billingAddress: Address
+  channel: Channel!
+  chargeStatus: CheckoutChargeStatusEnum!
+  delivery: Delivery
+  discount: Money
+  discountName: String
+  email: String
+  giftCards: [GiftCard!]!
+  id: ID!
+  isShippingRequired: Boolean!
+  lines: [CheckoutLine!]!
+  metadata: [MetadataItem!]!
+  problems: [CheckoutProblem!]
+  shippingAddress: Address
+  shippingPrice: TaxedMoney!
+  subtotalPrice: TaxedMoney!
+  totalPrice: TaxedMoney!
+  translatedDiscountName: String
+  user: User
+  voucherCode: String
+}
+
+type CheckoutAddPromoCode {
+  checkout: Checkout
+  errors: [CheckoutError!]!
+}
+
+input CheckoutAddressValidationRules {
+  checkRequiredFields: Boolean = true
+  checkFieldsFormat: Boolean = true
+  enableFieldsNormalization: Boolean = true
+}
+
+enum CheckoutAuthorizeStatusEnum {
+  NONE
+  PARTIAL
+  FULL
+}
+
+type CheckoutBillingAddressUpdate {
+  checkout: Checkout
+  errors: [CheckoutError!]!
+}
+
+enum CheckoutChargeStatusEnum {
+  NONE
+  PARTIAL
+  FULL
+  OVERCHARGED
+}
+
+type CheckoutComplete {
+  errors: [CheckoutError!]!
+  order: Order
+}
+
+type CheckoutCreate {
+  checkout: Checkout
+  errors: [CheckoutError!]!
+}
+
+input CheckoutCreateInput {
+  channel: String
+  lines: [CheckoutLineInput!]!
+  email: String
+  languageCode: LanguageCodeEnum
+  metadata: [MetadataInput!]
+}
+
+type CheckoutCustomerAttach {
+  checkout: Checkout
+  errors: [CheckoutError!]!
+}
+
+type CheckoutCustomerDetach {
+  checkout: Checkout
+  errors: [CheckoutError!]!
+}
+
+type CheckoutDeliveryMethodUpdate {
+  checkout: Checkout
+  errors: [CheckoutError!]!
+}
+
+type CheckoutEmailUpdate {
+  checkout: Checkout
+  errors: [CheckoutError!]!
+}
+
+type CheckoutError {
+  code: CheckoutErrorCode!
+  field: String
+  message: String
+}
+
+enum CheckoutErrorCode {
+  BILLING_ADDRESS_NOT_SET
+  CHECKOUT_NOT_FULLY_PAID
+  GRAPHQL_ERROR
+  PRODUCT_NOT_PUBLISHED
+  PRODUCT_UNAVAILABLE_FOR_PURCHASE
+  INSUFFICIENT_STOCK
+  INVALID
+  INVALID_SHIPPING_METHOD
+  NOT_FOUND
+  PAYMENT_ERROR
+  PRICE_OVERRIDE_REASON_WITHOUT_OVERRIDE
+  QUANTITY_GREATER_THAN_LIMIT
+  REQUIRED
+  SHIPPING_ADDRESS_NOT_SET
+  SHIPPING_METHOD_NOT_APPLICABLE
+  DELIVERY_METHOD_NOT_APPLICABLE
+  SHIPPING_METHOD_NOT_SET
+  SHIPPING_NOT_REQUIRED
+  TAX_ERROR
+  UNIQUE
+  VOUCHER_NOT_APPLICABLE
+  GIFT_CARD_NOT_APPLICABLE
+  ZERO_QUANTITY
+  MISSING_CHANNEL_SLUG
+  CHANNEL_INACTIVE
+  UNAVAILABLE_VARIANT_IN_CHANNEL
+  EMAIL_NOT_SET
+  NO_LINES
+  INACTIVE_PAYMENT
+  NON_EDITABLE_GIFT_LINE
+  NON_REMOVABLE_GIFT_LINE
+  SHIPPING_CHANGE_FORBIDDEN
+  MISSING_ADDRESS_DATA
+}
+
+type CheckoutLine {
+  id: ID!
+  isGift: Boolean
+  quantity: Int!
+  totalPrice: TaxedMoney!
+  undiscountedUnitPrice: Money!
+  unitPrice: TaxedMoney!
+  variant: ProductVariant!
+}
+
+input CheckoutLineInput {
+  quantity: Int!
+  variantId: ID!
+  price: PositiveDecimal
+  priceOverrideReason: String
+  forceNewLine: Boolean = false
+  metadata: [MetadataInput!]
+}
+
+type CheckoutLineProblemInsufficientStock {
+  availableQuantity: Int
+  line: CheckoutLine!
+}
+
+type CheckoutLineProblemVariantNotAvailable {
+  line: CheckoutLine!
+}
+
+input CheckoutLineUpdateInput {
+  variantId: ID
+  quantity: Int
+  price: PositiveDecimal
+  priceOverrideReason: String
+  lineId: ID
+  metadata: [MetadataInput!]
+}
+
+type CheckoutLinesAdd {
+  checkout: Checkout
+  errors: [CheckoutError!]!
+}
+
+type CheckoutLinesDelete {
+  checkout: Checkout
+  errors: [CheckoutError!]!
+}
+
+type CheckoutLinesUpdate {
+  checkout: Checkout
+  errors: [CheckoutError!]!
+}
+
+union CheckoutProblem = CheckoutProblemDeliveryMethodStale | CheckoutProblemDeliveryMethodInvalid | CheckoutLineProblemInsufficientStock | CheckoutLineProblemVariantNotAvailable
+
+type CheckoutProblemDeliveryMethodInvalid {
+  delivery: Delivery!
+}
+
+type CheckoutProblemDeliveryMethodStale {
+  delivery: Delivery!
+}
+
+type CheckoutRemovePromoCode {
+  checkout: Checkout
+  errors: [CheckoutError!]!
+}
+
+type CheckoutShippingAddressUpdate {
+  checkout: Checkout
+  errors: [CheckoutError!]!
+}
+
+type ChoiceValue {
+  raw: String
+  verbose: String
+}
+
+type Collection {
+  backgroundImage(size: Int, sizeRounding: ThumbnailSizeRoundingEnum, format: ThumbnailFormatEnum): Image
+  description: JSONString
+  id: ID!
+  name: String!
+  products(filter: ProductFilterInput, where: ProductWhereInput, sortBy: ProductOrder, before: String, after: String, first: Int, last: Int): ProductCountableConnection
+  seoDescription: String
+  seoTitle: String
+  slug: String!
+  translation(languageCode: LanguageCodeEnum!): CollectionTranslation
+}
+
+type CollectionTranslation {
+  description: JSONString
+  name: String
+  seoDescription: String
+  seoTitle: String
+  slug: String
+}
+
+type ConfirmAccount {
+  errors: [AccountError!]!
+  user: User
+}
+
+enum CountryCode {
+  AF
+  AX
+  AL
+  DZ
+  AS
+  AD
+  AO
+  AI
+  AQ
+  AG
+  AR
+  AM
+  AW
+  AU
+  AT
+  AZ
+  BS
+  BH
+  BD
+  BB
+  BY
+  BE
+  BZ
+  BJ
+  BM
+  BT
+  BO
+  BQ
+  BA
+  BW
+  BV
+  BR
+  IO
+  BN
+  BG
+  BF
+  BI
+  CV
+  KH
+  CM
+  CA
+  KY
+  CF
+  TD
+  CL
+  CN
+  CX
+  CC
+  CO
+  KM
+  CG
+  CD
+  CK
+  CR
+  CI
+  HR
+  CU
+  CW
+  CY
+  CZ
+  DK
+  DJ
+  DM
+  DO
+  EC
+  EG
+  SV
+  GQ
+  ER
+  EE
+  SZ
+  ET
+  EU
+  FK
+  FO
+  FJ
+  FI
+  FR
+  GF
+  PF
+  TF
+  GA
+  GM
+  GE
+  DE
+  GH
+  GI
+  GR
+  GL
+  GD
+  GP
+  GU
+  GT
+  GG
+  GN
+  GW
+  GY
+  HT
+  HM
+  VA
+  HN
+  HK
+  HU
+  IS
+  IN
+  ID
+  IR
+  IQ
+  IE
+  IM
+  IL
+  IT
+  JM
+  JP
+  JE
+  JO
+  KZ
+  KE
+  KI
+  XK
+  KW
+  KG
+  LA
+  LV
+  LB
+  LS
+  LR
+  LY
+  LI
+  LT
+  LU
+  MO
+  MG
+  MW
+  MY
+  MV
+  ML
+  MT
+  MH
+  MQ
+  MR
+  MU
+  YT
+  MX
+  FM
+  MD
+  MC
+  MN
+  ME
+  MS
+  MA
+  MZ
+  MM
+  NA
+  NR
+  NP
+  NL
+  NC
+  NZ
+  NI
+  NE
+  NG
+  NU
+  NF
+  KP
+  MK
+  MP
+  NO
+  OM
+  PK
+  PW
+  PS
+  PA
+  PG
+  PY
+  PE
+  PH
+  PN
+  PL
+  PT
+  PR
+  QA
+  RE
+  RO
+  RU
+  RW
+  BL
+  SH
+  KN
+  LC
+  MF
+  PM
+  VC
+  WS
+  SM
+  ST
+  SA
+  SN
+  RS
+  SC
+  SL
+  SG
+  SX
+  SK
+  SI
+  SB
+  SO
+  ZA
+  GS
+  KR
+  SS
+  ES
+  LK
+  SD
+  SR
+  SJ
+  SE
+  CH
+  SY
+  TW
+  TJ
+  TZ
+  TH
+  TL
+  TG
+  TK
+  TO
+  TT
+  TN
+  TR
+  TM
+  TC
+  TV
+  UG
+  UA
+  AE
+  GB
+  UM
+  US
+  UY
+  UZ
+  VU
+  VE
+  VN
+  VG
+  VI
+  WF
+  EH
+  YE
+  ZM
+  ZW
+}
+
+type CountryDisplay {
+  code: String!
+  country: String!
+}
+
+type CreateToken {
+  errors: [AccountError!]!
+  refreshToken: String
+  token: String
+}
+
+scalar Date
+
+scalar DateTime
+
+scalar Decimal
+
+input DecimalFilterInput {
+  eq: Decimal
+  oneOf: [Decimal!]
+  range: DecimalRangeInput
+}
+
+input DecimalRangeInput {
+  gte: Decimal
+  lte: Decimal
+}
+
+type Delivery {
+  id: ID!
+  shippingMethod: ShippingMethod
+}
+
+union DeliveryMethod = ShippingMethod
+
+type DeliveryOptionsCalculate {
+  deliveries: [Delivery!]!
+  errors: [DeliveryOptionsCalculateError!]!
+}
+
+type DeliveryOptionsCalculateError {
+  code: DeliveryOptionsCalculateErrorCode!
+  field: String
+  message: String
+}
+
+enum DeliveryOptionsCalculateErrorCode {
+  GRAPHQL_ERROR
+  NOT_FOUND
+  INVALID
+}
+
+type File {
+  url: String!
+}
+
+type Fulfillment {
+  created: DateTime!
+  id: ID!
+  lines: [FulfillmentLine!]
+  status: FulfillmentStatus!
+  trackingNumber: String!
+}
+
+type FulfillmentLine {
+  id: ID!
+  orderLine: OrderLine
+  quantity: Int!
+}
+
+enum FulfillmentStatus {
+  FULFILLED
+  REFUNDED
+  RETURNED
+  REPLACED
+  REFUNDED_AND_RETURNED
+  CANCELED
+  WAITING_FOR_APPROVAL
+}
+
+type GatewayConfigLine {
+  field: String!
+  value: String
+}
+
+type GiftCard {
+  currentBalance: Money!
+  displayCode: String!
+  id: ID!
+}
+
+input GlobalIDFilterInput {
+  eq: ID
+  oneOf: [ID!]
+}
+
+type Image {
+  alt: String
+  url: String!
+}
+
+input IntFilterInput {
+  eq: Int
+  oneOf: [Int!]
+  range: IntRangeInput
+}
+
+input IntRangeInput {
+  gte: Int
+  lte: Int
+}
+
+scalar JSON
+
+scalar JSONString
+
+enum LanguageCodeEnum {
+  AF
+  AF_NA
+  AF_ZA
+  AGQ
+  AGQ_CM
+  AK
+  AK_GH
+  AM
+  AM_ET
+  AR
+  AR_AE
+  AR_BH
+  AR_DJ
+  AR_DZ
+  AR_EG
+  AR_EH
+  AR_ER
+  AR_IL
+  AR_IQ
+  AR_JO
+  AR_KM
+  AR_KW
+  AR_LB
+  AR_LY
+  AR_MA
+  AR_MR
+  AR_OM
+  AR_PS
+  AR_QA
+  AR_SA
+  AR_SD
+  AR_SO
+  AR_SS
+  AR_SY
+  AR_TD
+  AR_TN
+  AR_YE
+  AS
+  AS_IN
+  ASA
+  ASA_TZ
+  AST
+  AST_ES
+  AZ
+  AZ_CYRL
+  AZ_CYRL_AZ
+  AZ_LATN
+  AZ_LATN_AZ
+  BAS
+  BAS_CM
+  BE
+  BE_BY
+  BEM
+  BEM_ZM
+  BEZ
+  BEZ_TZ
+  BG
+  BG_BG
+  BM
+  BM_ML
+  BN
+  BN_BD
+  BN_IN
+  BO
+  BO_CN
+  BO_IN
+  BR
+  BR_FR
+  BRX
+  BRX_IN
+  BS
+  BS_CYRL
+  BS_CYRL_BA
+  BS_LATN
+  BS_LATN_BA
+  CA
+  CA_AD
+  CA_ES
+  CA_ES_VALENCIA
+  CA_FR
+  CA_IT
+  CCP
+  CCP_BD
+  CCP_IN
+  CE
+  CE_RU
+  CEB
+  CEB_PH
+  CGG
+  CGG_UG
+  CHR
+  CHR_US
+  CKB
+  CKB_IQ
+  CKB_IR
+  CS
+  CS_CZ
+  CU
+  CU_RU
+  CY
+  CY_GB
+  DA
+  DA_DK
+  DA_GL
+  DAV
+  DAV_KE
+  DE
+  DE_AT
+  DE_BE
+  DE_CH
+  DE_DE
+  DE_IT
+  DE_LI
+  DE_LU
+  DJE
+  DJE_NE
+  DSB
+  DSB_DE
+  DUA
+  DUA_CM
+  DYO
+  DYO_SN
+  DZ
+  DZ_BT
+  EBU
+  EBU_KE
+  EE
+  EE_GH
+  EE_TG
+  EL
+  EL_CY
+  EL_GR
+  EN
+  EN_AE
+  EN_AG
+  EN_AI
+  EN_AS
+  EN_AT
+  EN_AU
+  EN_BB
+  EN_BE
+  EN_BI
+  EN_BM
+  EN_BS
+  EN_BW
+  EN_BZ
+  EN_CA
+  EN_CC
+  EN_CH
+  EN_CK
+  EN_CM
+  EN_CX
+  EN_CY
+  EN_DE
+  EN_DG
+  EN_DK
+  EN_DM
+  EN_ER
+  EN_FI
+  EN_FJ
+  EN_FK
+  EN_FM
+  EN_GB
+  EN_GD
+  EN_GG
+  EN_GH
+  EN_GI
+  EN_GM
+  EN_GU
+  EN_GY
+  EN_HK
+  EN_IE
+  EN_IL
+  EN_IM
+  EN_IN
+  EN_IO
+  EN_JE
+  EN_JM
+  EN_KE
+  EN_KI
+  EN_KN
+  EN_KY
+  EN_LC
+  EN_LR
+  EN_LS
+  EN_MG
+  EN_MH
+  EN_MO
+  EN_MP
+  EN_MS
+  EN_MT
+  EN_MU
+  EN_MW
+  EN_MY
+  EN_NA
+  EN_NF
+  EN_NG
+  EN_NL
+  EN_NR
+  EN_NU
+  EN_NZ
+  EN_PG
+  EN_PH
+  EN_PK
+  EN_PN
+  EN_PR
+  EN_PW
+  EN_RW
+  EN_SB
+  EN_SC
+  EN_SD
+  EN_SE
+  EN_SG
+  EN_SH
+  EN_SI
+  EN_SL
+  EN_SS
+  EN_SX
+  EN_SZ
+  EN_TC
+  EN_TK
+  EN_TO
+  EN_TT
+  EN_TV
+  EN_TZ
+  EN_UG
+  EN_UM
+  EN_US
+  EN_VC
+  EN_VG
+  EN_VI
+  EN_VU
+  EN_WS
+  EN_ZA
+  EN_ZM
+  EN_ZW
+  EO
+  ES
+  ES_AR
+  ES_BO
+  ES_BR
+  ES_BZ
+  ES_CL
+  ES_CO
+  ES_CR
+  ES_CU
+  ES_DO
+  ES_EA
+  ES_EC
+  ES_ES
+  ES_GQ
+  ES_GT
+  ES_HN
+  ES_IC
+  ES_MX
+  ES_NI
+  ES_PA
+  ES_PE
+  ES_PH
+  ES_PR
+  ES_PY
+  ES_SV
+  ES_US
+  ES_UY
+  ES_VE
+  ET
+  ET_EE
+  EU
+  EU_ES
+  EWO
+  EWO_CM
+  FA
+  FA_AF
+  FA_IR
+  FF
+  FF_ADLM
+  FF_ADLM_BF
+  FF_ADLM_CM
+  FF_ADLM_GH
+  FF_ADLM_GM
+  FF_ADLM_GN
+  FF_ADLM_GW
+  FF_ADLM_LR
+  FF_ADLM_MR
+  FF_ADLM_NE
+  FF_ADLM_NG
+  FF_ADLM_SL
+  FF_ADLM_SN
+  FF_LATN
+  FF_LATN_BF
+  FF_LATN_CM
+  FF_LATN_GH
+  FF_LATN_GM
+  FF_LATN_GN
+  FF_LATN_GW
+  FF_LATN_LR
+  FF_LATN_MR
+  FF_LATN_NE
+  FF_LATN_NG
+  FF_LATN_SL
+  FF_LATN_SN
+  FI
+  FI_FI
+  FIL
+  FIL_PH
+  FO
+  FO_DK
+  FO_FO
+  FR
+  FR_BE
+  FR_BF
+  FR_BI
+  FR_BJ
+  FR_BL
+  FR_CA
+  FR_CD
+  FR_CF
+  FR_CG
+  FR_CH
+  FR_CI
+  FR_CM
+  FR_DJ
+  FR_DZ
+  FR_FR
+  FR_GA
+  FR_GF
+  FR_GN
+  FR_GP
+  FR_GQ
+  FR_HT
+  FR_KM
+  FR_LU
+  FR_MA
+  FR_MC
+  FR_MF
+  FR_MG
+  FR_ML
+  FR_MQ
+  FR_MR
+  FR_MU
+  FR_NC
+  FR_NE
+  FR_PF
+  FR_PM
+  FR_RE
+  FR_RW
+  FR_SC
+  FR_SN
+  FR_SY
+  FR_TD
+  FR_TG
+  FR_TN
+  FR_VU
+  FR_WF
+  FR_YT
+  FUR
+  FUR_IT
+  FY
+  FY_NL
+  GA
+  GA_GB
+  GA_IE
+  GD
+  GD_GB
+  GL
+  GL_ES
+  GSW
+  GSW_CH
+  GSW_FR
+  GSW_LI
+  GU
+  GU_IN
+  GUZ
+  GUZ_KE
+  GV
+  GV_IM
+  HA
+  HA_GH
+  HA_NE
+  HA_NG
+  HAW
+  HAW_US
+  HE
+  HE_IL
+  HI
+  HI_IN
+  HR
+  HR_BA
+  HR_HR
+  HSB
+  HSB_DE
+  HU
+  HU_HU
+  HY
+  HY_AM
+  IA
+  ID
+  ID_ID
+  IG
+  IG_NG
+  II
+  II_CN
+  IS
+  IS_IS
+  IT
+  IT_CH
+  IT_IT
+  IT_SM
+  IT_VA
+  JA
+  JA_JP
+  JGO
+  JGO_CM
+  JMC
+  JMC_TZ
+  JV
+  JV_ID
+  KA
+  KA_GE
+  KAB
+  KAB_DZ
+  KAM
+  KAM_KE
+  KDE
+  KDE_TZ
+  KEA
+  KEA_CV
+  KHQ
+  KHQ_ML
+  KI
+  KI_KE
+  KK
+  KK_KZ
+  KKJ
+  KKJ_CM
+  KL
+  KL_GL
+  KLN
+  KLN_KE
+  KM
+  KM_KH
+  KN
+  KN_IN
+  KO
+  KO_KP
+  KO_KR
+  KOK
+  KOK_IN
+  KS
+  KS_ARAB
+  KS_ARAB_IN
+  KSB
+  KSB_TZ
+  KSF
+  KSF_CM
+  KSH
+  KSH_DE
+  KU
+  KU_TR
+  KW
+  KW_GB
+  KY
+  KY_KG
+  LAG
+  LAG_TZ
+  LB
+  LB_LU
+  LG
+  LG_UG
+  LKT
+  LKT_US
+  LN
+  LN_AO
+  LN_CD
+  LN_CF
+  LN_CG
+  LO
+  LO_LA
+  LRC
+  LRC_IQ
+  LRC_IR
+  LT
+  LT_LT
+  LU
+  LU_CD
+  LUO
+  LUO_KE
+  LUY
+  LUY_KE
+  LV
+  LV_LV
+  MAI
+  MAI_IN
+  MAS
+  MAS_KE
+  MAS_TZ
+  MER
+  MER_KE
+  MFE
+  MFE_MU
+  MG
+  MG_MG
+  MGH
+  MGH_MZ
+  MGO
+  MGO_CM
+  MI
+  MI_NZ
+  MK
+  MK_MK
+  ML
+  ML_IN
+  MN
+  MN_MN
+  MNI
+  MNI_BENG
+  MNI_BENG_IN
+  MR
+  MR_IN
+  MS
+  MS_BN
+  MS_ID
+  MS_MY
+  MS_SG
+  MT
+  MT_MT
+  MUA
+  MUA_CM
+  MY
+  MY_MM
+  MZN
+  MZN_IR
+  NAQ
+  NAQ_NA
+  NB
+  NB_NO
+  NB_SJ
+  ND
+  ND_ZW
+  NDS
+  NDS_DE
+  NDS_NL
+  NE
+  NE_IN
+  NE_NP
+  NL
+  NL_AW
+  NL_BE
+  NL_BQ
+  NL_CW
+  NL_NL
+  NL_SR
+  NL_SX
+  NMG
+  NMG_CM
+  NN
+  NN_NO
+  NNH
+  NNH_CM
+  NUS
+  NUS_SS
+  NYN
+  NYN_UG
+  OM
+  OM_ET
+  OM_KE
+  OR
+  OR_IN
+  OS
+  OS_GE
+  OS_RU
+  PA
+  PA_ARAB
+  PA_ARAB_PK
+  PA_GURU
+  PA_GURU_IN
+  PCM
+  PCM_NG
+  PL
+  PL_PL
+  PRG
+  PS
+  PS_AF
+  PS_PK
+  PT
+  PT_AO
+  PT_BR
+  PT_CH
+  PT_CV
+  PT_GQ
+  PT_GW
+  PT_LU
+  PT_MO
+  PT_MZ
+  PT_PT
+  PT_ST
+  PT_TL
+  QU
+  QU_BO
+  QU_EC
+  QU_PE
+  RM
+  RM_CH
+  RN
+  RN_BI
+  RO
+  RO_MD
+  RO_RO
+  ROF
+  ROF_TZ
+  RU
+  RU_BY
+  RU_KG
+  RU_KZ
+  RU_MD
+  RU_RU
+  RU_UA
+  RW
+  RW_RW
+  RWK
+  RWK_TZ
+  SAH
+  SAH_RU
+  SAQ
+  SAQ_KE
+  SAT
+  SAT_OLCK
+  SAT_OLCK_IN
+  SBP
+  SBP_TZ
+  SD
+  SD_ARAB
+  SD_ARAB_PK
+  SD_DEVA
+  SD_DEVA_IN
+  SE
+  SE_FI
+  SE_NO
+  SE_SE
+  SEH
+  SEH_MZ
+  SES
+  SES_ML
+  SG
+  SG_CF
+  SHI
+  SHI_LATN
+  SHI_LATN_MA
+  SHI_TFNG
+  SHI_TFNG_MA
+  SI
+  SI_LK
+  SK
+  SK_SK
+  SL
+  SL_SI
+  SMN
+  SMN_FI
+  SN
+  SN_ZW
+  SO
+  SO_DJ
+  SO_ET
+  SO_KE
+  SO_SO
+  SQ
+  SQ_AL
+  SQ_MK
+  SQ_XK
+  SR
+  SR_CYRL
+  SR_CYRL_BA
+  SR_CYRL_ME
+  SR_CYRL_RS
+  SR_CYRL_XK
+  SR_LATN
+  SR_LATN_BA
+  SR_LATN_ME
+  SR_LATN_RS
+  SR_LATN_XK
+  SU
+  SU_LATN
+  SU_LATN_ID
+  SV
+  SV_AX
+  SV_FI
+  SV_SE
+  SW
+  SW_CD
+  SW_KE
+  SW_TZ
+  SW_UG
+  TA
+  TA_IN
+  TA_LK
+  TA_MY
+  TA_SG
+  TE
+  TE_IN
+  TEO
+  TEO_KE
+  TEO_UG
+  TG
+  TG_TJ
+  TH
+  TH_TH
+  TI
+  TI_ER
+  TI_ET
+  TK
+  TK_TM
+  TO
+  TO_TO
+  TR
+  TR_CY
+  TR_TR
+  TT
+  TT_RU
+  TWQ
+  TWQ_NE
+  TZM
+  TZM_MA
+  UG
+  UG_CN
+  UK
+  UK_UA
+  UR
+  UR_IN
+  UR_PK
+  UZ
+  UZ_ARAB
+  UZ_ARAB_AF
+  UZ_CYRL
+  UZ_CYRL_UZ
+  UZ_LATN
+  UZ_LATN_UZ
+  VAI
+  VAI_LATN
+  VAI_LATN_LR
+  VAI_VAII
+  VAI_VAII_LR
+  VI
+  VI_VN
+  VO
+  VUN
+  VUN_TZ
+  WAE
+  WAE_CH
+  WO
+  WO_SN
+  XH
+  XH_ZA
+  XOG
+  XOG_UG
+  YAV
+  YAV_CM
+  YI
+  YO
+  YO_BJ
+  YO_NG
+  YUE
+  YUE_HANS
+  YUE_HANS_CN
+  YUE_HANT
+  YUE_HANT_HK
+  ZGH
+  ZGH_MA
+  ZH
+  ZH_HANS
+  ZH_HANS_CN
+  ZH_HANS_HK
+  ZH_HANS_MO
+  ZH_HANS_SG
+  ZH_HANT
+  ZH_HANT_HK
+  ZH_HANT_MO
+  ZH_HANT_TW
+  ZU
+  ZU_ZA
+}
+
+type LanguageDisplay {
+  code: LanguageCodeEnum!
+}
+
+type Menu {
+  items: [MenuItem!]
+}
+
+type MenuItem {
+  category: Category
+  children: [MenuItem!]
+  collection: Collection
+  id: ID!
+  level: Int!
+  name: String!
+  page: Page
+  translation(languageCode: LanguageCodeEnum!): MenuItemTranslation
+  url: String
+}
+
+type MenuItemTranslation {
+  name: String!
+}
+
+type MetadataError {
+  code: MetadataErrorCode!
+  field: String
+  message: String
+}
+
+enum MetadataErrorCode {
+  GRAPHQL_ERROR
+  INVALID
+  NOT_FOUND
+  REQUIRED
+  NOT_UPDATED
+}
+
+input MetadataInput {
+  key: String!
+  value: String!
+}
+
+type MetadataItem {
+  key: String!
+  value: String!
+}
+
+type Money {
+  amount: Float!
+  currency: String!
+}
+
+type Mutation {
+  accountAddressCreate(input: AddressInput!, type: AddressTypeEnum): AccountAddressCreate
+  accountAddressDelete(id: ID!): AccountAddressDelete
+  accountAddressUpdate(id: ID!, input: AddressInput!): AccountAddressUpdate
+  accountRegister(input: AccountRegisterInput!): AccountRegister
+  accountRequestDeletion(channel: String, redirectUrl: String!): AccountRequestDeletion
+  accountSetDefaultAddress(id: ID!, type: AddressTypeEnum!): AccountSetDefaultAddress
+  accountUpdate(input: AccountInput!): AccountUpdate
+  checkoutAddPromoCode(checkoutId: ID, promoCode: String!): CheckoutAddPromoCode
+  checkoutBillingAddressUpdate(billingAddress: AddressInput!, id: ID, saveAddress: Boolean = true, validationRules: CheckoutAddressValidationRules): CheckoutBillingAddressUpdate
+  checkoutComplete(id: ID): CheckoutComplete
+  checkoutCreate(input: CheckoutCreateInput!): CheckoutCreate
+  checkoutCustomerAttach(id: ID): CheckoutCustomerAttach
+  checkoutCustomerDetach(id: ID): CheckoutCustomerDetach
+  checkoutDeliveryMethodUpdate(deliveryMethodId: ID, id: ID): CheckoutDeliveryMethodUpdate
+  checkoutEmailUpdate(email: String!, id: ID): CheckoutEmailUpdate
+  checkoutLinesAdd(id: ID, lines: [CheckoutLineInput!]!): CheckoutLinesAdd
+  checkoutLinesDelete(id: ID, linesIds: [ID!]!): CheckoutLinesDelete
+  checkoutLinesUpdate(id: ID, lines: [CheckoutLineUpdateInput!]!): CheckoutLinesUpdate
+  checkoutRemovePromoCode(checkoutId: ID, promoCode: String, promoCodeId: ID): CheckoutRemovePromoCode
+  checkoutShippingAddressUpdate(id: ID, saveAddress: Boolean = true, shippingAddress: AddressInput!, validationRules: CheckoutAddressValidationRules): CheckoutShippingAddressUpdate
+  confirmAccount(email: String!, password: String, token: String!): ConfirmAccount
+  deliveryOptionsCalculate(id: ID!): DeliveryOptionsCalculate
+  passwordChange(newPassword: String!, oldPassword: String): PasswordChange
+  paymentGatewayInitialize(id: ID!, paymentGateways: [PaymentGatewayToInitialize!]): PaymentGatewayInitialize
+  requestPasswordReset(channel: String, email: String!, redirectUrl: String!): RequestPasswordReset
+  setPassword(email: String!, password: String!, token: String!): SetPassword
+  tokenCreate(email: String!, password: String!): CreateToken
+  tokenRefresh(refreshToken: String): RefreshToken
+  transactionInitialize(action: TransactionFlowStrategyEnum, amount: PositiveDecimal, id: ID!, paymentGateway: PaymentGatewayToInitialize!): TransactionInitialize
+  transactionProcess(data: JSON, id: ID): TransactionProcess
+  updateMetadata(id: ID, input: [MetadataInput!]!): UpdateMetadata
+}
+
+type Order {
+  authorizeStatus: OrderAuthorizeStatusEnum!
+  billingAddress: Address
+  channel: Channel!
+  chargeStatus: OrderChargeStatusEnum!
+  created: DateTime!
+  deliveryMethod: DeliveryMethod
+  discounts: [OrderDiscount!]!
+  fulfillments: [Fulfillment!]!
+  id: ID!
+  isPaid: Boolean!
+  lines: [OrderLine!]!
+  number: String!
+  paymentStatus: PaymentChargeStatusEnum!
+  shippingAddress: Address
+  shippingPrice: TaxedMoney!
+  status: OrderStatus!
+  statusDisplay: String!
+  subtotal: TaxedMoney!
+  total: TaxedMoney!
+  totalBalance: Money!
+  totalCaptured: Money!
+  userEmail: String
+}
+
+enum OrderAuthorizeStatusEnum {
+  NONE
+  PARTIAL
+  FULL
+}
+
+enum OrderChargeStatusEnum {
+  NONE
+  PARTIAL
+  FULL
+  OVERCHARGED
+}
+
+type OrderCountableConnection {
+  edges: [OrderCountableEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int
+}
+
+type OrderCountableEdge {
+  cursor: String!
+  node: Order!
+}
+
+enum OrderDirection {
+  ASC
+  DESC
+}
+
+type OrderDiscount {
+  amount: Money!
+  name: String
+  type: OrderDiscountType!
+}
+
+enum OrderDiscountType {
+  SALE
+  VOUCHER
+  MANUAL
+  PROMOTION
+  ORDER_PROMOTION
+}
+
+enum OrderEventsEnum {
+  DRAFT_CREATED
+  DRAFT_CREATED_FROM_REPLACE
+  ADDED_PRODUCTS
+  REMOVED_PRODUCTS
+  PLACED
+  PLACED_FROM_DRAFT
+  PLACED_AUTOMATICALLY_FROM_PAID_CHECKOUT
+  OVERSOLD_ITEMS
+  CANCELED
+  EXPIRED
+  ORDER_MARKED_AS_PAID
+  ORDER_FULLY_PAID
+  ORDER_REPLACEMENT_CREATED
+  ORDER_DISCOUNT_ADDED
+  ORDER_DISCOUNT_AUTOMATICALLY_UPDATED
+  ORDER_DISCOUNT_UPDATED
+  ORDER_DISCOUNT_DELETED
+  ORDER_LINE_DISCOUNT_UPDATED
+  ORDER_LINE_DISCOUNT_REMOVED
+  ORDER_LINE_PRODUCT_DELETED
+  ORDER_LINE_VARIANT_DELETED
+  UPDATED_ADDRESS
+  EMAIL_SENT
+  CONFIRMED
+  PAYMENT_AUTHORIZED
+  PAYMENT_CAPTURED
+  EXTERNAL_SERVICE_NOTIFICATION
+  PAYMENT_REFUNDED
+  PAYMENT_VOIDED
+  PAYMENT_FAILED
+  TRANSACTION_EVENT
+  TRANSACTION_CHARGE_REQUESTED
+  TRANSACTION_REFUND_REQUESTED
+  TRANSACTION_CANCEL_REQUESTED
+  TRANSACTION_MARK_AS_PAID_FAILED
+  INVOICE_REQUESTED
+  INVOICE_GENERATED
+  INVOICE_UPDATED
+  INVOICE_SENT
+  FULFILLMENT_CANCELED
+  FULFILLMENT_RESTOCKED_ITEMS
+  FULFILLMENT_FULFILLED_ITEMS
+  FULFILLMENT_REFUNDED
+  FULFILLMENT_RETURNED
+  FULFILLMENT_REPLACED
+  FULFILLMENT_AWAITS_APPROVAL
+  TRACKING_UPDATED
+  NOTE_ADDED
+  NOTE_UPDATED
+  OTHER
+}
+
+type OrderLine {
+  id: ID!
+  productName: String!
+  quantity: Int!
+  thumbnail(size: Int, sizeRounding: ThumbnailSizeRoundingEnum, format: ThumbnailFormatEnum): Image
+  totalPrice: TaxedMoney!
+  undiscountedUnitPrice: TaxedMoney!
+  unitPrice: TaxedMoney!
+  variant: ProductVariant
+  variantName: String!
+}
+
+enum OrderStatus {
+  DRAFT
+  UNCONFIRMED
+  UNFULFILLED
+  PARTIALLY_FULFILLED
+  PARTIALLY_RETURNED
+  RETURNED
+  FULFILLED
+  CANCELED
+  EXPIRED
+}
+
+input OrderWhereInput {
+  number: IntFilterInput
+  AND: [OrderWhereInput!]
+  OR: [OrderWhereInput!]
+}
+
+type Page {
+  assignedAttributes: [AssignedAttribute!]!
+  content: JSONString
+  id: ID!
+  isPublished: Boolean!
+  pageType: PageType!
+  seoDescription: String
+  seoTitle: String
+  slug: String!
+  title: String!
+  translation(languageCode: LanguageCodeEnum!): PageTranslation
+}
+
+type PageCountableConnection {
+  edges: [PageCountableEdge!]!
+}
+
+type PageCountableEdge {
+  node: Page!
+}
+
+type PageInfo {
+  endCursor: String
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+}
+
+type PageTranslation {
+  content: JSONString
+  seoDescription: String
+  seoTitle: String
+  slug: String
+  title: String
+}
+
+type PageType {
+  slug: String!
+}
+
+input PageWhereInput {
+  ids: [ID!]
+  slug: StringFilterInput
+  AND: [PageWhereInput!]
+  OR: [PageWhereInput!]
+}
+
+type PasswordChange {
+  errors: [AccountError!]!
+}
+
+enum PaymentChargeStatusEnum {
+  NOT_CHARGED
+  PENDING
+  PARTIALLY_CHARGED
+  FULLY_CHARGED
+  PARTIALLY_REFUNDED
+  FULLY_REFUNDED
+  REFUSED
+  CANCELLED
+}
+
+type PaymentGateway {
+  config: [GatewayConfigLine!]!
+  currencies: [String!]!
+  id: ID!
+  name: String!
+}
+
+type PaymentGatewayConfig {
+  data: JSON
+  errors: [PaymentGatewayConfigError!]
+  id: String!
+}
+
+type PaymentGatewayConfigError {
+  code: PaymentGatewayConfigErrorCode!
+  field: String
+  message: String
+}
+
+enum PaymentGatewayConfigErrorCode {
+  GRAPHQL_ERROR
+  INVALID
+  NOT_FOUND
+}
+
+type PaymentGatewayInitialize {
+  errors: [PaymentGatewayInitializeError!]!
+  gatewayConfigs: [PaymentGatewayConfig!]
+}
+
+type PaymentGatewayInitializeError {
+  code: PaymentGatewayInitializeErrorCode!
+  field: String
+  message: String
+}
+
+enum PaymentGatewayInitializeErrorCode {
+  GRAPHQL_ERROR
+  INVALID
+  NOT_FOUND
+}
+
+input PaymentGatewayToInitialize {
+  id: String!
+  data: JSON
+}
+
+enum PaymentMethodTypeEnum {
+  CARD
+  OTHER
+  GIFT_CARD
+}
+
+scalar PositiveDecimal
+
+scalar PositiveInt
+
+input PriceRangeInput {
+  gte: Float
+  lte: Float
+}
+
+type Product {
+  assignedAttribute(slug: String!): AssignedAttribute
+  assignedAttributes(limit: PositiveInt = 100): [AssignedAttribute!]!
+  category: Category
+  created: DateTime!
+  description: JSONString
+  id: ID!
+  isAvailable: Boolean
+  media: [ProductMedia!]
+  name: String!
+  pricing: ProductPricingInfo
+  productType: ProductType!
+  productVariants(after: String, first: Int): ProductVariantCountableConnection
+  seoDescription: String
+  seoTitle: String
+  slug: String!
+  thumbnail(size: Int, sizeRounding: ThumbnailSizeRoundingEnum, format: ThumbnailFormatEnum): Image
+  translation(languageCode: LanguageCodeEnum!): ProductTranslation
+}
+
+type ProductCountableConnection {
+  edges: [ProductCountableEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int
+}
+
+type ProductCountableEdge {
+  cursor: String!
+  node: Product!
+}
+
+input ProductFilterInput {
+  collections: [ID!]
+  categories: [ID!]
+  search: String
+  isAvailable: Boolean
+  price: PriceRangeInput
+  ids: [ID!]
+  slugs: [String!]
+}
+
+type ProductMedia {
+  alt: String!
+  type: ProductMediaType!
+  url(size: Int, sizeRounding: ThumbnailSizeRoundingEnum, format: ThumbnailFormatEnum): String!
+}
+
+enum ProductMediaType {
+  IMAGE
+  VIDEO
+}
+
+input ProductOrder {
+  direction: OrderDirection!
+  channel: String
+  attributeId: ID
+  field: ProductOrderField
+}
+
+enum ProductOrderField {
+  NAME
+  RANK
+  PRICE
+  MINIMAL_PRICE
+  LAST_MODIFIED
+  DATE
+  TYPE
+  PUBLISHED
+  PUBLICATION_DATE
+  PUBLISHED_AT
+  LAST_MODIFIED_AT
+  COLLECTION
+  RATING
+  CREATED_AT
+}
+
+type ProductPricingInfo {
+  priceRange: TaxedMoneyRange
+  priceRangeUndiscounted: TaxedMoneyRange
+}
+
+type ProductTranslation {
+  description: JSONString
+  id: ID!
+  language: LanguageDisplay!
+  name: String
+  seoDescription: String
+  seoTitle: String
+  slug: String
+}
+
+type ProductType {
+  slug: String!
+}
+
+type ProductVariant {
+  attributes(variantSelection: VariantAttributeScope): [SelectedAttribute!]!
+  id: ID!
+  media: [ProductMedia!]
+  name: String!
+  pricing: VariantPricingInfo
+  product: Product!
+  quantityAvailable: Int
+  sku: String
+  translation(languageCode: LanguageCodeEnum!): ProductVariantTranslation
+}
+
+type ProductVariantCountableConnection {
+  edges: [ProductVariantCountableEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int
+}
+
+type ProductVariantCountableEdge {
+  node: ProductVariant!
+}
+
+type ProductVariantTranslation {
+  name: String!
+}
+
+input ProductWhereInput {
+  ids: [ID!]
+  category: GlobalIDFilterInput
+  collection: GlobalIDFilterInput
+  isAvailable: Boolean
+  price: DecimalFilterInput
+  attributes: [AttributeInput!]
+  AND: [ProductWhereInput!]
+  OR: [ProductWhereInput!]
+}
+
+type Query {
+  addressValidationRules(countryCode: CountryCode!): AddressValidationData
+  categories(filter: CategoryFilterInput, first: Int): CategoryCountableConnection
+  category(slug: String, slugLanguageCode: LanguageCodeEnum): Category
+  channel(slug: String): Channel
+  channels: [Channel!]
+  checkout(id: ID): Checkout
+  collection(slug: String, slugLanguageCode: LanguageCodeEnum, channel: String): Collection
+  me: User
+  menu(channel: String, slug: String): Menu
+  order(id: ID): Order
+  orders(where: OrderWhereInput, first: Int): OrderCountableConnection
+  page(slug: String, slugLanguageCode: LanguageCodeEnum): Page
+  pages(where: PageWhereInput, channel: String, first: Int): PageCountableConnection
+  product(slug: String, slugLanguageCode: LanguageCodeEnum, channel: String): Product
+  productVariant(id: ID, sku: String, channel: String): ProductVariant
+  products(filter: ProductFilterInput, where: ProductWhereInput, sortBy: ProductOrder, search: String, channel: String, before: String, after: String, first: Int, last: Int): ProductCountableConnection
+  shop: Shop!
+}
+
+type RefreshToken {
+  errors: [AccountError!]!
+  token: String
+}
+
+type RequestPasswordReset {
+  errors: [AccountError!]!
+}
+
+type SelectedAttribute {
+  attribute: Attribute!
+  values: [AttributeValue!]!
+}
+
+type SetPassword {
+  errors: [AccountError!]!
+  refreshToken: String
+  token: String
+}
+
+type ShippingMethod {
+  active: Boolean!
+  id: ID!
+  maximumDeliveryDays: Int
+  minimumDeliveryDays: Int
+  name: String!
+  price: Money!
+}
+
+type Shop {
+  name: String!
+}
+
+enum StockAvailability {
+  IN_STOCK
+  OUT_OF_STOCK
+}
+
+input StringFilterInput {
+  eq: String
+  oneOf: [String!]
+}
+
+type TaxedMoney {
+  gross: Money!
+  tax: Money!
+}
+
+type TaxedMoneyRange {
+  start: TaxedMoney
+  stop: TaxedMoney
+}
+
+enum ThumbnailFormatEnum {
+  ORIGINAL
+  AVIF
+  WEBP
+}
+
+enum ThumbnailSizeRoundingEnum {
+  NEAREST
+  UP
+}
+
+enum TransactionActionEnum {
+  CHARGE
+  REFUND
+  CANCEL
+}
+
+type TransactionEvent {
+  message: String!
+  type: TransactionEventTypeEnum
+}
+
+enum TransactionEventTypeEnum {
+  AUTHORIZATION_SUCCESS
+  AUTHORIZATION_FAILURE
+  AUTHORIZATION_ADJUSTMENT
+  AUTHORIZATION_REQUEST
+  AUTHORIZATION_ACTION_REQUIRED
+  CHARGE_ACTION_REQUIRED
+  CHARGE_SUCCESS
+  CHARGE_FAILURE
+  CHARGE_BACK
+  CHARGE_REQUEST
+  REFUND_SUCCESS
+  REFUND_FAILURE
+  REFUND_REVERSE
+  REFUND_REQUEST
+  CANCEL_SUCCESS
+  CANCEL_FAILURE
+  CANCEL_REQUEST
+  INFO
+}
+
+enum TransactionFlowStrategyEnum {
+  AUTHORIZATION
+  CHARGE
+}
+
+type TransactionInitialize {
+  data: JSON
+  errors: [TransactionInitializeError!]!
+  transaction: TransactionItem
+  transactionEvent: TransactionEvent
+}
+
+type TransactionInitializeError {
+  code: TransactionInitializeErrorCode!
+  field: String
+  message: String
+}
+
+enum TransactionInitializeErrorCode {
+  GRAPHQL_ERROR
+  INVALID
+  NOT_FOUND
+  UNIQUE
+  CHECKOUT_COMPLETION_IN_PROGRESS
+}
+
+type TransactionItem {
+  actions: [TransactionActionEnum!]!
+  id: ID!
+}
+
+type TransactionProcess {
+  data: JSON
+  errors: [TransactionProcessError!]!
+  transaction: TransactionItem
+  transactionEvent: TransactionEvent
+}
+
+type TransactionProcessError {
+  code: TransactionProcessErrorCode!
+  field: String
+  message: String
+}
+
+enum TransactionProcessErrorCode {
+  GRAPHQL_ERROR
+  INVALID
+  NOT_FOUND
+  TRANSACTION_ALREADY_PROCESSED
+  MISSING_PAYMENT_APP_RELATION
+  MISSING_PAYMENT_APP
+  CHECKOUT_COMPLETION_IN_PROGRESS
+}
+
+scalar UUID
+
+type UpdateMetadata {
+  errors: [MetadataError!]!
+  item: ObjectWithMetadata
+}
+
+type User {
+  addresses: [Address!]!
+  avatar: Image
+  dateJoined: DateTime!
+  defaultBillingAddress: Address
+  defaultShippingAddress: Address
+  email: String!
+  firstName: String!
+  id: ID!
+  isActive: Boolean!
+  isConfirmed: Boolean!
+  lastName: String!
+  orders(after: String, first: Int): OrderCountableConnection
+}
+
+enum VariantAttributeScope {
+  ALL
+  VARIANT_SELECTION
+  NOT_VARIANT_SELECTION
+}
+
+type VariantPricingInfo {
+  price: TaxedMoney
+  priceUndiscounted: TaxedMoney
+}
