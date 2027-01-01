@@ -157,7 +157,7 @@ export function ShoppingAssistant() {
 											<span
 												className={cn(
 													"relative block bg-muted",
-													message.products?.length === 1 ? "aspect-4/3" : "aspect-square",
+													message.products?.length === 1 ? "aspect-[4/3]" : "aspect-square",
 												)}
 											>
 												<SaleorImage
