@@ -70,6 +70,16 @@ export async function Footer({ locale, channel }: { locale: string; channel: str
 								<CopyrightText />
 							</Suspense>
 						</p>
+						<p className="text-xs text-inverse-muted">
+							Contact and support:{" "}
+							<Link
+								href={buildStorefrontPath(locale, channel, "/pages/contact")}
+								prefetch={false}
+								className="underline underline-offset-2 transition-colors hover:text-inverse-subtle"
+							>
+								{brandConfig.supportContact}
+							</Link>
+						</p>
 						<FooterPhotoCredits credits={content.surfaces.homepage.photoCredits} />
 					</div>
 					<div className="flex items-center gap-6">

@@ -20,6 +20,9 @@ export const brandConfig = {
 	/** Legal entity name for copyright notices */
 	copyrightHolder: "Unity",
 
+	/** Person shown as the support contact in the footer. The contact page text lives in unity-BE. */
+	supportContact: "Rhutik Chaudhari",
+
 	/** Organization name for structured data (JSON-LD) */
 	organizationName: "Unity",
 
